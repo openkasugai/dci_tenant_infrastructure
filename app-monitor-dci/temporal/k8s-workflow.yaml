@@ -35,7 +35,7 @@ spec:
         node-role.kubernetes.io/control-plane: ""
       containers:
       - name: worker
-        image: 'localhost/temporal-workflow:1.0.0'
+        image: 'localhost/temporal-workflow:1.1.0'
         imagePullPolicy: IfNotPresent
         env:
         - name: TEMPORAL_NAMESPACE

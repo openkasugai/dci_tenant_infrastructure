@@ -1,0 +1,37 @@
+apiVersion: k8ssandra.io/v1alpha1
+kind: K8ssandraCluster
+metadata:
+  name: temporal-cassandra
+  namespace: temporal
+spec:
+  auth: true
+  cassandra:
+    serverVersion: "5.0.9"
+    softPodAntiAffinity: false
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+    config:
+      cassandraYaml:
+        num_tokens: 4
+      jvmOptions:
+        heap_initial_size: 1Gi
+        heap_max_size: 1Gi
+    storageConfig:
+      cassandraDataVolumeClaimSpec:
+        storageClassName: nfs-client
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Gi
+    datacenters:
+      - metadata:
+          name: dc1
+        size: 3
+        racks:
+          - name: rack1
+            nodeAffinityLabels:
+              node-role.kubernetes.io/control-plane: ""
+
