@@ -36,7 +36,7 @@ spec:
         node-role.kubernetes.io/control-plane: ""
       containers:
       - name: worker
-        image: 'localhost/temporal-gateway:1.0.0'
+        image: 'localhost/temporal-gateway:1.1.0'
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080

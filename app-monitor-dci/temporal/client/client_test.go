@@ -27,6 +27,7 @@ type fakeWorkflowRun struct {
 
 func (f *fakeWorkflowRun) GetID() string                                       { return f.id }
 func (f *fakeWorkflowRun) GetRunID() string                                    { return "run-" + f.id }
+func (f *fakeWorkflowRun) GetFirstExecutionRunID() string                      { return f.GetRunID() }
 func (f *fakeWorkflowRun) Get(ctx context.Context, valuePtr interface{}) error { return nil }
 func (f *fakeWorkflowRun) GetWithOptions(ctx context.Context, valuePtr interface{}, options client.WorkflowRunGetOptions) error {
 	return nil

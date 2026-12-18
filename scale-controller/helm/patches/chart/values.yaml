@@ -20,7 +20,7 @@ manager:
     repository: scale-controller
     ## Image tag (defaults to Chart.appVersion if not set)
     ##
-    tag: 1.0.0
+    tag: 1.1.0
     pullPolicy: IfNotPresent
 
   ## Arguments
@@ -256,7 +256,7 @@ alertReceiver:
   container:
     image:
       repository: card-alert-receiver
-      tag: 1.0.0
+      tag: 1.1.0
     env:
       CARD_ALERT_NAMESPACE: default
     livenessProbe:
